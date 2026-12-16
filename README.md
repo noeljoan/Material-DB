@@ -1,589 +1,174 @@
 <div align="center">
 
-# 🔩 WerkstoffDB
+# 🧱 Material DB
 
-### Engineering Material Intelligence Platform
+**Die viersprachige Werkstoffdatenbank für Konstruktion, Berechnung und Werkstoffwesen**
 
-**Werkstoffdaten • Normen • Chemie • Kennwerte • Kurven • Bruchmechanik • ZTU/CCT • KI • Exporte**
+![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi&logoColor=white)
+![GUI](https://img.shields.io/badge/GUI-Tkinter-4B8BBE)
+![DB](https://img.shields.io/badge/DB-SQLite%20%7C%20PostgreSQL-336791?logo=postgresql&logoColor=white)
+![Sprachen](https://img.shields.io/badge/Sprachen-DE%20%7C%20EN%20%7C%20FR%20%7C%20ES-orange)
+![Lizenz](https://img.shields.io/badge/Lizenz-propriet%C3%A4r-lightgrey)
 
-[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-REST-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
-[![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-ORM-D71F00?logo=sqlalchemy&logoColor=white)](https://www.sqlalchemy.org/)
-[![SQLite](https://img.shields.io/badge/SQLite-Database-003B57?logo=sqlite&logoColor=white)](https://www.sqlite.org/)
-[![Tkinter](https://img.shields.io/badge/Tkinter-Desktop%20GUI-3776AB)](https://docs.python.org/3/library/tkinter.html)
-[![Matplotlib](https://img.shields.io/badge/Matplotlib-Charts-11557C)](https://matplotlib.org/)
-[![pytest](https://img.shields.io/badge/tests-pytest-0A9EDC?logo=pytest&logoColor=white)](https://pytest.org/)
-[![i18n](https://img.shields.io/badge/UI-DE%20%7C%20EN%20%7C%20FR%20%7C%20ES-7A4DFF)](#-mehrsprachigkeit)
-[![AI](https://img.shields.io/badge/AI-assisted-Import%20%26%20Norm%20Checks-2E7D32)](#-ki--und-automatisierung)
-[![ANSYS](https://img.shields.io/badge/Export-ANSYS-FFB000)](#-ansys-export)
-[![FKM](https://img.shields.io/badge/Export-FKM%202002-6A1B9A)](#-ffd--fkm-2002)
+[Funktionen](#-funktionen) · [Schnellstart](#-schnellstart) · [Architektur](#-architektur) · [Mehrsprachigkeit](#-mehrsprachigkeit) · [Entwicklung](#-entwicklung) · [Fehlersuche](#-fehlersuche)
 
 </div>
 
 ---
 
-## 🎯 Was ist WerkstoffDB?
+## ✨ Funktionen
 
-**WerkstoffDB** ist eine Python-basierte Engineering-Plattform zur strukturierten Verwaltung, Analyse und Bereitstellung technischer Werkstoffdaten.
-
-Sie verbindet eine **Desktop-Anwendung für die Datenpflege** mit einer **FastAPI-Web-App** und einer gemeinsamen SQLite-Datenbank. Neben klassischen Werkstoffkennwerten deckt das Projekt auch technische Spezialgebiete wie **Plastizität, Ermüdung, Bruchmechanik, ZTU/CCT, Normenmanagement und KI-gestützten Datenimport** ab.
-
-> **Engineering first:** Automatisch erzeugte Kurven und KI-extrahierte Werte sind nachvollziehbar zu prüfen. Für sicherheitskritische Nachweise gelten immer die freigegebenen Originalquellen, Messdaten und gültigen Normen.
-
----
-
-## ✨ Highlights
-
-- 🗄️ **Zentrale Werkstoffdatenbank** mit Revisionen und Quellen
-- 🧪 **Chemische Zusammensetzung** inklusive zusätzlicher Elemente
-- 📊 **Mechanische, physikalische und dynamische Kennwerte**
-- 📈 **Spannungs-Dehnungs- und Wöhlerkurven**
-- 🔬 **Plastizität / Hardening** für Engineering-Analysen und ANSYS
-- 🩻 **Bruchmechanik** mit Paris, Walker, Forman und NASGRO-Parametern
-- 🔥 **ZTU/CCT** mit Ferrit-, Perlit- und Bainit-Kurvenpunkten
-- 🌡️ **Temperaturabhängige Kennwerte** und Wärmebehandlung
-- 📚 **Normenverwaltung**, Statusprüfung und Update-Diff
-- 🤖 **KI-Datenblattimport** aus PDF/TXT
-- 📄 **Mehrsprachige PDF-Datenblätter**
-- ⚙️ **ANSYS APDL/MAC und Workbench XML**
-- 🧩 **FFD/FKM-2002 Export**
-- 🌐 **Browser-App** inklusive API
-- 🖥️ **Tkinter Desktop-GUI** für die vollständige Datenpflege
-- 🌍 **DE / EN / FR / ES**
+| Bereich | Was es kann |
+|---|---|
+| 🔩 **Werkstoffe** | Nummer, Kurzname, Gruppe, Chemie, mechanische und physikalische Kennwerte, Datenqualität, Status |
+| 📈 **Kurven** | Wöhler, Spannungs-Dehnungs-Kurve, Zeitstand, ZTU, Jominy, Temperaturverläufe u. a. |
+| 🗂️ **Werkstoffgruppen** | Standardkatalog in 4 Sprachen, Import/Export, KI-gestützter Gruppenvorschlag |
+| 📚 **Normen & Dokumente** | Register mit PDF-Anhang, Status, Nachfolger, **Titel in DE/EN/FR/ES** |
+| 🏷️ **Zusatzsymbole** | Behandlungszustand, Beschichtung, Halbzeug, Lieferant – 4 Sprachen, Import/Export, Excel-Vorlage |
+| 🧪 **Elementwirkungs-Regeln** | Einfluss von Legierungselementen, in 4 Sprachen anzeigbar, Übersetzungen ergänzbar |
+| 🧮 **Werkstoffkennwert-Assistent** | Kennwertschätzung nach FKM-Methodik / Näherungsformeln für FAT und CAE |
+| 🔁 **Austausch** | FAT-Werkstoffdatei (`.fat`, lesend auch `.ffd`), CAE-Export, Excel/ODS/CSV, PDF-Datenblatt |
+| ✅ **Qualitätsprüfung** | Fehler, Warnungen und Hinweise zum Datenbestand |
+| 👥 **Mehrbenutzer** | Anmeldung, Rollen, Sperren, Audit-Protokoll |
 
 ---
 
-## 🖼️ Screenshots
+## 🚀 Schnellstart
 
-Die folgenden Ansichten sind aus dem aktuellen Frontend-Design als reproduzierbare README-Ansichten erstellt und zeigen typische Zustände der Anwendung.
-
-### Werkstoffsuche & Übersicht
-
-![WerkstoffDB Web-App](docs/screenshots/werkstoffdb_web.png)
-
-### Analyse / Wöhlerkurve
-
-![WerkstoffDB Analyse](docs/screenshots/werkstoffdb_analysis.png)
-
----
-
-## 🧩 Modul-Matrix
-
-| Modul | Desktop GUI | Web / API | PDF | Diagramme | Import / Export | KI |
-|---|:---:|:---:|:---:|:---:|:---:|:---:|
-| Werkstoffe / Stammdaten | ✅ | ✅ | ✅ | — | CSV | — |
-| Werkstoffgruppen | ✅ | ✅ | — | — | — | — |
-| Chemische Zusammensetzung | ✅ | ✅ | ✅ | — | CSV | ✅ |
-| Mechanische Eigenschaften | ✅ | ✅ | ✅ | — | CSV | ✅ |
-| Physikalische Eigenschaften | ✅ | ✅ | ✅ | — | CSV | ✅ |
-| Dynamische Eigenschaften | ✅ | ✅ | ✅ | 📈 | — | ✅ |
-| Spannungs-Dehnung | ✅ | API | ✅ | 📈 | — | — |
-| Wöhler / Ermüdung | ✅ | API | ✅ | 📈 | — | — |
-| Erweiterte Ermüdung | ✅ | API | — | 📈 | — | — |
-| Plastizität | ✅ | API | ✅ | 📈 | ANSYS | — |
-| Bruchmechanik | ✅ | API | ✅ | 📈 | — | — |
-| NASGRO-Parameter | ✅ | API | — | — | — | — |
-| ZTU / CCT | ✅ | API | ✅ | 📈 | — | — |
-| Wärmebehandlung | ✅ | API | ✅ | 📈 | — | — |
-| Härte | ✅ | API | ✅ | — | — | — |
-| Reinheitsgrad | ✅ | API | ✅ | — | — | — |
-| Normen | ✅ | ✅ | — | — | PDF | ✅ |
-| Norm-Update-Diff | ✅ | — | — | — | PDF | ✅ |
-| Norm-Statusprüfung | ✅ | — | — | — | Web | ✅ |
-| Dokumente | ✅ | ✅ | — | — | PDF | — |
-| PDF-Datenblatt | ✅ | API | ✅ | 📈 | PDF | — |
-| ANSYS | ✅ | API | — | — | `.mac` / `.xml` | — |
-| FFD / FKM 2002 | ✅ | API | — | — | `.ffd` | — |
-| Werkstoffgenerator | ✅ | API | — | 📈 | — | — |
-| Einflussanalyse Chemie | ✅ | API | — | — | — | — |
-
----
-## 🚀 Quick Start
-
-### Voraussetzungen
-
-- Python **3.10+**
-- Windows / Linux / macOS grundsätzlich möglich
-- Tkinter für die Desktop-GUI
-- Internetzugang nur für KI-/Web-Funktionen
-
-### Installation
-
-```powershell
-python --version
-
-python -m venv .venv
-.venv\Scripts\activate
-
+```bash
+# 1. Abhängigkeiten
 pip install -r requirements.txt
+
+# 2. Schema aktualisieren (aktuell Revision 0007)
+python -m cli.admin schema upgrade
+
+# 3. Server starten
+python -m uvicorn backend.main:app --host 0.0.0.0 --port 8000 --workers 1
+
+# 4. Desktop-Programm starten (in neuem Terminal)
+python -m gui --server http://localhost:8000
 ```
 
-### Datenbank vorbereiten
+Unter Windows erledigt `server_produktiv.bat` die Schritte 2 und 3. Die Weboberfläche erreichst du unter <http://localhost:8000>.
 
-```powershell
-python migrate.py
-python schema_diagnose.py
-```
+> [!TIP]
+> Starte die GUI erst, wenn im Server-Log `Application startup complete` steht. Unter Windows reichen `--workers 1` oder `2`. Mehr Prozesse brauchen länger zum Laden und können beim ersten Aufruf ein `ReadTimeout` auslösen.
 
-### Desktop-GUI
-
-```powershell
-python -m gui
-```
-
-oder unter Windows:
-
-```text
-gui.bat
-```
-
-### Web-App
-
-```powershell
-python -m uvicorn backend.main:app --reload --port 8000
-```
-
-Dann:
-
-```text
-http://localhost:8000
-```
+> [!NOTE]
+> Ohne `--server` arbeitet die GUI direkt auf der lokalen Datenbank `data/werkstoff.db`.
 
 ---
 
-## 🌐 Web-App & REST API
+## 🏗️ Architektur
 
-Die FastAPI-Anwendung stellt neben der Browser-Oberfläche eine REST-API bereit.
-
-### API-Dokumentation
-
-```text
-http://localhost:8000/docs
-http://localhost:8000/redoc
+```mermaid
+flowchart LR
+    GUI["🖥️ GUI (Tkinter)"] --> F["db_service (Fassade)"]
+    WEB["🌐 Web-Frontend"] --> API
+    F -->|lokal| S["werkstoff_service"]
+    F -->|remote| R["remote_dienst (HTTP)"]
+    R --> API["⚙️ FastAPI-Server"]
+    API --> W["dienst_api (Whitelist)"]
+    W --> S
+    S --> DB[("🗄️ SQLite / PostgreSQL")]
 ```
 
-### Werkstoffe suchen
-
-```bash
-curl "http://localhost:8000/api/werkstoffe?suche=S235"
-```
-
-Mit Statusfilter:
-
-```bash
-curl "http://localhost:8000/api/werkstoffe?status=aktiv"
-```
-
-Mit Werkstoffgruppe:
-
-```bash
-curl "http://localhost:8000/api/werkstoffe?gruppe_id=1"
-```
-
-### Einzelnen Werkstoff abrufen
-
-```bash
-curl "http://localhost:8000/api/werkstoffe/1"
-```
-
-### Chemische Elemente abrufen
-
-```bash
-curl "http://localhost:8000/api/werkstoffe/1/chem/elemente"
-```
-
-### Diagramme als API-Ressource
-
-```text
-GET /api/werkstoffe/{id}/sdd-diagramm.png
-GET /api/werkstoffe/{id}/woehlerkurve.png
-GET /api/werkstoffe/{id}/plast-diagramm.png
-GET /api/werkstoffe/{id}/temperatur-diagramme.png
-GET /api/werkstoffe/{id}/ermuedung-diagramme.png
-GET /api/werkstoffe/{id}/bruchmechanik-diagramm.png
-GET /api/werkstoffe/{id}/ztu-diagramm.png
-```
-
-### PDF-Datenblatt
-
-```bash
-curl -o S235JR.pdf \
-  "http://localhost:8000/api/werkstoffe/1/datenblatt.pdf"
-```
-
----
-
-## 🔌 API-Endpunkte – Überblick
-
-| Bereich | GET | POST | PUT | DELETE |
-|---|:---:|:---:|:---:|:---:|
-| Werkstoffe | ✅ | ✅ | ✅ | ✅ |
-| Revisionen | ✅ | ✅ | — | — |
-| Normen | ✅ | ✅ | ✅ | ✅ |
-| Werkstoffgruppen | ✅ | ✅ | ✅ | ✅ |
-| Chemie | ✅ | ✅ | — | ✅ |
-| Mechanik | — | ✅ | ✅ | ✅ |
-| Physik | — | ✅ | — | ✅ |
-| Dynamik | — | ✅ | ✅ | ✅ |
-| Plastizität | — | ✅ | ✅ | ✅ |
-| Bruchmechanik | — | ✅ | ✅ | ✅ |
-| NASGRO | — | ✅ | ✅ | ✅ |
-| ZTU / CCT | — | ✅ | ✅ | ✅ |
-| Wärmebehandlung | — | ✅ | ✅ | ✅ |
-| Härte | — | ✅ | ✅ | ✅ |
-| Reinheitsgrad | — | ✅ | ✅ | ✅ |
-| Dokumente | — | ✅ | — | ✅ |
-| Zusatzsymbole | ✅ | ✅ | ✅ | ✅ |
-
-Die vollständige interaktive Spezifikation ist unter `/docs` verfügbar.
-
----
-
-## 🤖 KI & Automatisierung
-
-### Datenblatt-Import
-
-```text
-PDF / TXT
-   ↓
-Text- & Tabellenextraktion
-   ↓
-LLM / strukturierter Prompt
-   ↓
-Werkstoff-Schema
-   ↓
-Vorschau & fachliche Prüfung
-   ↓
-Speichern
-```
-
-Die Extraktion berücksichtigt unter anderem:
-
-- Werkstoffname / Kurzname
-- Werkstoffnummer
-- Normen
-- chemische Zusammensetzung
-- mechanische Kennwerte
-- physikalische Kennwerte
-- dynamische Kennwerte
-- Wärmebehandlung
-- Härte
-- Reinheitsgrad
-- Bemerkungen und Fußnoten
-
-### Norm-Statusprüfung
-
-Die Anwendung kann hinterlegte Normen auf Aktualität prüfen und Quelleninformationen erfassen.
-
-### Norm-Update-Diff
-
-```text
-Neue Norm-PDF
-      ↓
-Extraktion
-      ↓
-Vergleich mit DB
-      ↓
-Änderungs-Diff
-      ↓
-Benutzer bestätigt
-      ↓
-Nur bestätigte Änderungen
-```
-
----
-
-## 🧪 Chemie & Einflussanalyse
-
-Die chemische Zusammensetzung kann nicht nur gespeichert, sondern auch für eine **regelbasierte Werkstoff-Einflussanalyse** genutzt werden.
-
-Beispielhafte Tendenzen:
-
-```text
-C  ↑  → Festigkeit / Härte ↑
-C  ↑  → Schweißbarkeit ↓
-Cr ↑  → Korrosionsbeständigkeit ↑
-Ni ↑  → Zähigkeit / Austenitstabilität ↑
-```
-
-Die Engine soll dabei technische Zusammenhänge erklären und nicht bloß Werte anzeigen.
-
----
-
-## 📈 Engineering-Analyse
-
-### Spannungs-Dehnung
-
-Berechnung bzw. Darstellung aus hinterlegten Kennwerten, unter anderem:
-
-- E
-- Rp0,2
-- Rm
-- A5
-- Temperatur
-- Werkstoffzustand
-
-### Wöhler / Ermüdung
-
-Das Projekt enthält eigene Formelfunktionen für Ermüdungs- und Wöhlerauswertungen sowie erweiterte Ermüdungsmodelle.
-
-> Modellierte Kurven sind keine Ersatzdaten für experimentelle Messkurven.
-
-### Plastizität
-
-Unterstützung für echte Kurvendaten und Hardening-Modelle mit Blick auf Engineering- und ANSYS-Workflows.
-
-### Bruchmechanik
-
-Typische Daten:
-
-- `R = Kmin / Kmax`
-- `ΔK`
-- `da/dN`
-- `KIC`
-- `JIC`
-- `CTOD`
-- Temperatur
-- Risslänge
-- Versuchsnorm
-
-Fit-Modelle:
-
-- Paris
-- Walker
-- Forman
-- NASGRO-Parameterverwaltung
-
-### ZTU / CCT
-
-Unterstützt werden unter anderem:
-
-- Ferrit Start / Ende
-- Perlit Start / Ende
-- Bainit Start / Ende
-- Kühlgeschwindigkeit
-- Austenitisierungstemperatur
-- ZTU- und CCT-Kurvenpunkte
-
----
-
-## ⚙️ ANSYS Export
-
-Die Anwendung kann Werkstoffdaten in ANSYS-kompatible Formate übertragen.
-
-```text
-WerkstoffDB
-   │
-   ├──→ ANSYS APDL / MAC
-   │
-   └──→ ANSYS Workbench XML
-```
-
-Insbesondere Plastizitätsdaten können für Hardening-Modelle vorbereitet werden.
-
----
-
-## 🧩 FFD / FKM 2002
-
-Werkstoffe können als `.ffd` exportiert bzw. importiert werden. Dies unterstützt Workflows für FKM-2002-basierte Betriebsfestigkeitsauswertungen.
-
----
-
-## 📄 PDF-Datenblatt
-
-Das Datenblatt kann mehrsprachig erzeugt werden und kann unter anderem enthalten:
-
-- Stammdaten
-- Normen
-- Chemie
-- Mechanik
-- Physik
-- Dynamik
-- Wärmebehandlung
-- Härte
-- Reinheitsgrad
-- Bruchmechanik
-- ZTU/CCT
-- Diagramme
-- Quellen / Bemerkungen
-
-Unterstützte Sprachen:
-
-**🇩🇪 Deutsch · 🇬🇧 English · 🇫🇷 Français · 🇪🇸 Español**
-
----
-
-## 🔢 IDs, Revisionen & Anzeigename
-
-Werkstoffe verwenden eine fortlaufende interne ID:
-
-```text
-M00001
-M00002
-M00003
-...
-```
-
-Der Anzeigename kann aus dem Kurznamen und gesetzten Zusatzinformationen aufgebaut werden:
-
-```text
-S235JR
-S235JR+N
-S235JR+N+Beschichtung
-```
-
-Nur tatsächlich vorhandene Zusatzinformationen werden berücksichtigt.
-
----
-
-## 🔄 Migration & Diagnose
-
-Nach Änderungen am Datenmodell:
-
-```powershell
-python migrate.py
-```
-
-Schema prüfen:
-
-```powershell
-python schema_diagnose.py
-```
-
-Die Migration ist auf wiederholbare Ausführung ausgelegt; vorhandene Daten sollen nicht unnötig überschrieben werden.
-
----
-
-## 🔐 Sicherheit
-
-Schreibzugriffe der API können über `WRITE_API_KEY` geschützt werden.
-
-PowerShell:
-
-```powershell
-$env:WRITE_API_KEY = "DEIN-GEHEIMER-SCHLUESSEL"
-```
-
-Header:
-
-```text
-X-API-Key: DEIN-GEHEIMER-SCHLUESSEL
-```
-
-Für einen öffentlichen Betrieb sollten zusätzlich TLS, Reverse Proxy, Authentifizierung, Logging und Netzwerkregeln vorgesehen werden.
+<details>
+<summary><b>📁 Ordnerstruktur</b></summary>
+
+| Ordner | Inhalt |
+|---|---|
+| `backend/` | Datenmodell, Service-Schicht, API, Berechnungen |
+| `backend/migrationen/versions/` | Alembic-Migrationen |
+| `gui/` | Desktop-Oberfläche, Texte in `gui/i18n.py` |
+| `frontend/` | Weboberfläche (`static/js/app.js`, `i18n.js`, Templates) |
+| `cli/` | Administrationsbefehle (`python -m cli.admin …`) |
+| `app/tests/` | Testsuite (pytest) |
+| `tools/` | Hilfsskripte, u. a. `pruefe_markenreste.py` |
+
+</details>
+
+Der Vertrag zwischen GUI und Server steht in `backend/werkstoff_dienst_vertrag.py`. Der Server führt nur dort freigegebene Funktionen aus. Lesende Funktionen sind in `backend/dienst_regeln.py` markiert.
 
 ---
 
 ## 🌍 Mehrsprachigkeit
 
-| Sprache | Code |
+Alles Sichtbare gibt es auf **Deutsch, Englisch, Französisch und Spanisch**.
+
+| Ebene | Ort |
 |---|---|
-| 🇩🇪 Deutsch | `de` |
-| 🇬🇧 English | `en` |
-| 🇫🇷 Français | `fr` |
-| 🇪🇸 Español | `es` |
+| GUI-Texte | `gui/i18n.py` → `TEXTE`, Zugriff mit `i18n.L("schluessel")` |
+| Web-Texte | `frontend/static/js/i18n.js` |
+| Stammdaten | eigene Spalten je Sprache (`name_en`, `bedeutung_fr`, `titel_es` …) |
+| Phrasentabellen | `backend/phrasen*.py` (Regeln, Werkstofffamilien) |
 
-Die Sprachumschaltung wird sowohl im Frontend als auch bei den PDF-Datenblättern berücksichtigt.
-
----
-
-## 🧭 Roadmap
-
-### Daten
-
-- [ ] Quellenqualität / Vertrauensstufen
-- [ ] revisionssicheres Änderungsprotokoll
-- [ ] Messdaten vs. Modellwerte explizit unterscheiden
-- [ ] stärkere Plausibilitätsprüfung
-
-### Engineering
-
-- [ ] erweiterte Temperatur-/Gefüge-Kopplung
-- [ ] mehr Ermüdungsmodelle
-- [ ] experimentelle Kurvenverwaltung
-- [ ] erweiterte ANSYS-Materialmodelle
-
-### KI
-
-- [ ] semantische Werkstoffsuche
-- [ ] automatischer Werkstoffvergleich
-- [ ] erklärbare Chemie-Einflussanalyse
-- [ ] Quellen- und Unsicherheitsbewertung
-
-### Plattform
-
-- [ ] Benutzer / Rollen
-- [ ] Audit-Log
-- [ ] Docker Deployment
-- [ ] PostgreSQL-Unterstützung für Mehrbenutzerbetrieb
+Fehlt eine Übersetzung, erscheint der **deutsche Originaltext**. Die Anzeigesprache der Stammdaten-Dialoge (Gruppen, Zusatzsymbole, Regeln, Normen, Dokumente) lässt sich unabhängig von der Oberflächensprache wählen.
 
 ---
 
-## 🧰 Entwicklungsprinzipien
+## 🗄️ Datenbank & Migrationen
 
-### Reine Engineering-Funktionen
+Das Schema wird mit Alembic verwaltet. Nach jedem Update mit neuen Spalten:
 
-Formelmodule sollen möglichst unabhängig von GUI und Datenbank funktionieren:
-
-```text
-                 ┌───────────────┐
-                 │ Python Formel │
-                 └───────┬───────┘
-                         │
-           ┌─────────────┼─────────────┐
-           ▼             ▼             ▼
-         GUI            API           Tests
+```bash
+python -m cli.admin schema upgrade   # legt vorher automatisch eine Sicherung an
 ```
 
-### Keine stillen kritischen Änderungen
+Danach den Server neu starten.
 
-Besonders bei KI-Import, Normstatus und Norm-Updates bleibt eine fachliche Kontrolle vorgesehen.
+| Revision | Inhalt |
+|---|---|
+| `0005` | Werkstoffgruppen mehrsprachig (Code, Namen, Beschreibungen, Normverweis) |
+| `0006` | Zusatzsymbole mehrsprachig (`bedeutung_en/fr/es`) |
+| `0007` | Titel von Normen und Dokumenten mehrsprachig |
 
-### Quelle vor Komfort
+---
 
-Technische Kennwerte sollten möglichst mit Kontext gespeichert werden:
+## 🛠️ Entwicklung
 
-```text
-Wert
-+ Einheit
-+ Temperatur
-+ Zustand
-+ Norm
-+ Ausgabe
-+ Quelle
-+ Bemerkung
+```bash
+python -m pytest app/tests -q
 ```
 
+> [!NOTE]
+> Einige Tests brauchen Tkinter, das vollständige Projektverzeichnis (`build/`, `cli/`) oder Lizenzdateien. In einer abgespeckten Umgebung (z. B. Container) schlagen sie deshalb fehl, ohne dass der Code fehlerhaft ist.
+
+**Arbeitsregeln**
+
+- ✅ Eine Aufgabe gilt erst als erledigt, wenn der zugehörige Test grün ist.
+- 🔀 Rechenänderungen und Umbenennungen gehören in getrennte Änderungen.
+- 🌐 Neue i18n-Schlüssel immer in allen vier Sprachen anlegen.
+- 🧬 Neue Spalten brauchen eine Migration (idempotent) und einen Migrationstest.
+
+<details>
+<summary><b>🏷️ Modul-Umbenennungen</b></summary>
+
+| Alt | Neu |
+|---|---|
+| `ffd_export.py` / `ffd_import.py` | `fat_export.py` / `fat_import.py` |
+| `fkm_formeln.py` | `fat_formeln.py` |
+| `ansys_export.py` / `ansys_formeln.py` | `cae_export.py` / `cae_formeln.py` |
+| `werkstoff_generator.py` | `werkstoff_kennwert_assistent.py` |
+
+Funktions-, Klassen- und API-Namen (z. B. `/werkstoffgenerator…`, Modulschlüssel `generator`) blieben aus Kompatibilitätsgründen unverändert. `tools/pruefe_markenreste.py` prüft vor einem Release, ob veraltete Bezeichnungen in Texten oder Dateinamen vorkommen.
+
+</details>
+
 ---
 
-## ⚠️ Engineering Disclaimer
+## 🩺 Fehlersuche
 
-WerkstoffDB ist ein **Datenmanagement- und Analysewerkzeug** und ersetzt keine freigegebenen Werkstoffdaten, Laborprüfungen, Normen oder fachliche Freigaben.
-
-Bei sicherheitsrelevanten Anwendungen sind insbesondere:
-
-- gültige Normen
-- Original-Datenblätter
-- zertifizierte Werkstoffdaten
-- Versuchsergebnisse
-- projektspezifische Randbedingungen
-
-maßgebend.
+| Symptom | Ursache und Abhilfe |
+|---|---|
+| HTTP 404 auf neue Funktionen | Alter Code oder altes Schema auf dem Server → `schema upgrade`, Server neu starten |
+| `ReadTimeout` beim ersten Start | Server noch nicht bereit → auf `Application startup complete` warten oder `--workers 1`. Die GUI wiederholt lesende Anfragen automatisch bis zu zweimal |
+| SQL-Fehler wegen fehlender Spalte | Migration nicht ausgeführt |
+| Text erscheint auf Deutsch statt in der Wunschsprache | Übersetzung leer (Rückfall) oder i18n-Schlüssel fehlt in einer Sprache |
 
 ---
 
-## 📜 Lizenz
+## 📄 Lizenz & Branding
 
-MIT – siehe [`LICENSE`](LICENSE).
-
-*Copyright (C) Noel Joan - 2026. Alle Rechte vorbehalten.*
-
----
-
-<div align="center">
-
-### 🔩 WerkstoffDB
-
-**Engineering Materials · Standards · Analysis · AI**
-
-</div>
+Lizenzprüfung und Kunden-Branding (Farben, Logo, Texte) laufen über `backend/lizenz*.py` und `backend/branding.py`. Ohne Lizenz oder Konfiguration gilt das Standard-Branding.
