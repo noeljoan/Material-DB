@@ -1,0 +1,14 @@
+Material DB (Werkstoffdatenbank)
+
+Copyright (c) 2026 Noel Joan. All rights reserved.
+Alle Rechte vorbehalten.
+
+This software and its documentation are proprietary. No right to use, copy, modify, reverse engineer,
+sublicense or distribute is granted except under a written license agreement with the copyright holder.
+
+Diese Software und ihre Dokumentation sind urheberrechtlich geschuetzt. Nutzung, Vervielfaeltigung,
+Aenderung, Weitergabe oder Unterlizenzierung sind nur auf Grundlage eines schriftlichen Lizenzvertrags
+mit dem Rechteinhaber erlaubt.
+
+Third-party components are licensed under their own terms, see THIRD_PARTY_NOTICES.md.
+Komponenten Dritter unterliegen ihren eigenen Lizenzen, siehe THIRD_PARTY_NOTICES.md.
