@@ -171,4 +171,13 @@ Funktions-, Klassen- und API-Namen (z. B. `/werkstoffgenerator…`, Modulschlüs
 
 ## 📄 Lizenz & Branding
 
-Lizenzprüfung und Kunden-Branding (Farben, Logo, Texte) laufen über `backend/lizenz*.py` und `backend/branding.py`. Ohne Lizenz oder Konfiguration gilt das Standard-Branding.
+**Proprietäre Software, alle Rechte vorbehalten.** Nutzung, Änderung und Weitergabe nur mit schriftlichem Lizenzvertrag. Details stehen in [COPYRIGHT.txt](COPYRIGHT.txt), Komponenten Dritter in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+---
+
+<div align="center">
+
+Copyright © 2026 Noel Joan · [GitHub](https://github.com/noeljoan)
+
+</div>
+
