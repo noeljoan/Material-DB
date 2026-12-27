@@ -2,176 +2,180 @@
 
 # 🧱 Material DB
 
-**Die viersprachige Werkstoffdatenbank für Konstruktion, Berechnung und Werkstoffwesen**
+**The four-language materials database for design, analysis and materials engineering**
+
+**English** · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md)
 
 ![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi&logoColor=white)
 ![GUI](https://img.shields.io/badge/GUI-Tkinter-4B8BBE)
 ![DB](https://img.shields.io/badge/DB-SQLite%20%7C%20PostgreSQL-336791?logo=postgresql&logoColor=white)
-![Sprachen](https://img.shields.io/badge/Sprachen-DE%20%7C%20EN%20%7C%20FR%20%7C%20ES-orange)
-![Lizenz](https://img.shields.io/badge/Lizenz-propriet%C3%A4r-lightgrey)
+![Languages](https://img.shields.io/badge/Languages-DE%20%7C%20EN%20%7C%20FR%20%7C%20ES-orange)
+![License](https://img.shields.io/badge/License-proprietary-lightgrey)
 
-[Funktionen](#-funktionen) · [Schnellstart](#-schnellstart) · [Architektur](#-architektur) · [Mehrsprachigkeit](#-mehrsprachigkeit) · [Entwicklung](#-entwicklung) · [Fehlersuche](#-fehlersuche)
+[Features](#features) · [Quick start](#quickstart) · [Architecture](#architecture) · [Languages](#languages) · [Development](#development) · [Troubleshooting](#troubleshooting) · [License](#license)
 
 </div>
 
 ---
 
-## ✨ Funktionen
+<a id="features"></a>
 
-| Bereich | Was es kann |
+## ✨ Features
+
+| Area | What it does |
 |---|---|
-| 🔩 **Werkstoffe** | Nummer, Kurzname, Gruppe, Chemie, mechanische und physikalische Kennwerte, Datenqualität, Status |
-| 📈 **Kurven** | Wöhler, Spannungs-Dehnungs-Kurve, Zeitstand, ZTU, Jominy, Temperaturverläufe u. a. |
-| 🗂️ **Werkstoffgruppen** | Standardkatalog in 4 Sprachen, Import/Export, KI-gestützter Gruppenvorschlag |
-| 📚 **Normen & Dokumente** | Register mit PDF-Anhang, Status, Nachfolger, **Titel in DE/EN/FR/ES** |
-| 🏷️ **Zusatzsymbole** | Behandlungszustand, Beschichtung, Halbzeug, Lieferant – 4 Sprachen, Import/Export, Excel-Vorlage |
-| 🧪 **Elementwirkungs-Regeln** | Einfluss von Legierungselementen, in 4 Sprachen anzeigbar, Übersetzungen ergänzbar |
-| 🧮 **Werkstoffkennwert-Assistent** | Kennwertschätzung nach FKM-Methodik / Näherungsformeln für FAT und CAE |
-| 🔁 **Austausch** | FAT-Werkstoffdatei (`.fat`, lesend auch `.ffd`), CAE-Export, Excel/ODS/CSV, PDF-Datenblatt |
-| ✅ **Qualitätsprüfung** | Fehler, Warnungen und Hinweise zum Datenbestand |
-| 👥 **Mehrbenutzer** | Anmeldung, Rollen, Sperren, Audit-Protokoll |
+| 🔩 **Materials** | Number, short name, group, chemistry, mechanical and physical properties, data quality, status |
+| 📈 **Curves** | S-N (Wöhler), stress-strain, creep rupture, TTT/CCT, Jominy, temperature-dependent curves and more |
+| 🗂️ **Material groups** | Standard catalogue in 4 languages, import/export, AI-assisted group suggestion |
+| 📚 **Standards & documents** | Register with PDF attachment, status, successor, **titles in DE/EN/FR/ES** |
+| 🏷️ **Code lists** | Treatment condition, coating, semi-finished product, supplier: 4 languages, import/export, Excel template |
+| 🧪 **Element effect rules** | Influence of alloying elements, shown in 4 languages, translations can be added |
+| 🧮 **Property assistant** | Property estimates from approximation formulas for FAT and CAE |
+| 🔁 **Data exchange** | FAT material file (`.fat`, `.ffd` read-only), CAE export, Excel/ODS/CSV, PDF data sheet |
+| ✅ **Quality check** | Errors, warnings and notes on the data set |
+| 👥 **Multi-user** | Login, roles, record locks, audit log |
 
 ---
 
-## 🚀 Schnellstart
+<a id="quickstart"></a>
+
+## 🚀 Quick start
 
 ```bash
-# 1. Abhängigkeiten
+# 1. Install dependencies
 pip install -r requirements.txt
 
-# 2. Schema aktualisieren (aktuell Revision 0007)
+# 2. Update the database schema
 python -m cli.admin schema upgrade
 
-# 3. Server starten
+# 3. Start the server
 python -m uvicorn backend.main:app --host 0.0.0.0 --port 8000 --workers 1
 
-# 4. Desktop-Programm starten (in neuem Terminal)
+# 4. Start the desktop client (new terminal)
 python -m gui --server http://localhost:8000
 ```
 
-Unter Windows erledigt `server_produktiv.bat` die Schritte 2 und 3. Die Weboberfläche erreichst du unter <http://localhost:8000>.
+On Windows, `server_produktiv.bat` runs steps 2 and 3. The web interface is available at <http://localhost:8000>.
 
 > [!TIP]
-> Starte die GUI erst, wenn im Server-Log `Application startup complete` steht. Unter Windows reichen `--workers 1` oder `2`. Mehr Prozesse brauchen länger zum Laden und können beim ersten Aufruf ein `ReadTimeout` auslösen.
+> Start the desktop client only once the server log shows `Application startup complete`. On Windows, `--workers 1` or `2` is enough. More processes take longer to load and can cause a `ReadTimeout` on the first request.
 
 > [!NOTE]
-> Ohne `--server` arbeitet die GUI direkt auf der lokalen Datenbank `data/werkstoff.db`.
+> Without `--server`, the desktop client works directly on the local database `data/werkstoff.db`.
 
 ---
 
-## 🏗️ Architektur
+<a id="architecture"></a>
+
+## 🏗️ Architecture
 
 ```mermaid
 flowchart LR
-    GUI["🖥️ GUI (Tkinter)"] --> F["db_service (Fassade)"]
-    WEB["🌐 Web-Frontend"] --> API
-    F -->|lokal| S["werkstoff_service"]
+    GUI["🖥️ GUI (Tkinter)"] --> F["db_service (facade)"]
+    WEB["🌐 Web"] --> API
+    F -->|local| S["werkstoff_service"]
     F -->|remote| R["remote_dienst (HTTP)"]
-    R --> API["⚙️ FastAPI-Server"]
+    R --> API["⚙️ FastAPI"]
     API --> W["dienst_api (Whitelist)"]
     W --> S
     S --> DB[("🗄️ SQLite / PostgreSQL")]
 ```
 
 <details>
-<summary><b>📁 Ordnerstruktur</b></summary>
+<summary><b>📁 Folder structure</b></summary>
 
-| Ordner | Inhalt |
+| Folder | Content |
 |---|---|
-| `backend/` | Datenmodell, Service-Schicht, API, Berechnungen |
-| `backend/migrationen/versions/` | Alembic-Migrationen |
-| `gui/` | Desktop-Oberfläche, Texte in `gui/i18n.py` |
-| `frontend/` | Weboberfläche (`static/js/app.js`, `i18n.js`, Templates) |
-| `cli/` | Administrationsbefehle (`python -m cli.admin …`) |
-| `app/tests/` | Testsuite (pytest) |
-| `tools/` | Hilfsskripte, u. a. `pruefe_markenreste.py` |
+| `backend/` | Data model, service layer, API, calculations |
+| `backend/migrationen/versions/` | Alembic migrations |
+| `gui/` | Desktop interface, texts in `gui/i18n.py` |
+| `frontend/` | Web interface (`static/js/app.js`, `i18n.js`, templates) |
+| `cli/` | Administration commands (`python -m cli.admin …`) |
+| `app/tests/` | Test suite (pytest) |
+| `tools/` | Helper scripts, e.g. `pruefe_markenreste.py` |
 
 </details>
 
-Der Vertrag zwischen GUI und Server steht in `backend/werkstoff_dienst_vertrag.py`. Der Server führt nur dort freigegebene Funktionen aus. Lesende Funktionen sind in `backend/dienst_regeln.py` markiert.
+The contract between desktop client and server is defined in `backend/werkstoff_dienst_vertrag.py`. The server only executes functions released there. Read-only functions are marked in `backend/dienst_regeln.py`.
 
 ---
 
-## 🌍 Mehrsprachigkeit
+<a id="languages"></a>
 
-Alles Sichtbare gibt es auf **Deutsch, Englisch, Französisch und Spanisch**.
+## 🌍 Languages
 
-| Ebene | Ort |
+Everything visible is available in **German, English, French and Spanish**.
+
+| Layer | Location |
 |---|---|
-| GUI-Texte | `gui/i18n.py` → `TEXTE`, Zugriff mit `i18n.L("schluessel")` |
-| Web-Texte | `frontend/static/js/i18n.js` |
-| Stammdaten | eigene Spalten je Sprache (`name_en`, `bedeutung_fr`, `titel_es` …) |
-| Phrasentabellen | `backend/phrasen*.py` (Regeln, Werkstofffamilien) |
+| Desktop texts | `gui/i18n.py` → `TEXTE`, accessed with `i18n.L("key")` |
+| Web texts | `frontend/static/js/i18n.js` |
+| Master data | separate columns per language (`name_en`, `bedeutung_fr`, `titel_es` …) |
+| Phrase tables | `backend/phrasen*.py` (rules, material families) |
 
-Fehlt eine Übersetzung, erscheint der **deutsche Originaltext**. Die Anzeigesprache der Stammdaten-Dialoge (Gruppen, Zusatzsymbole, Regeln, Normen, Dokumente) lässt sich unabhängig von der Oberflächensprache wählen.
+If a translation is missing, the **German original text** is shown. The display language of the master data dialogs (groups, code lists, rules, standards, documents) can be chosen independently of the interface language.
 
 ---
 
-## 🗄️ Datenbank & Migrationen
+## 🗄️ Database & migrations
 
-Das Schema wird mit Alembic verwaltet. Nach jedem Update mit neuen Spalten:
+The schema is managed with Alembic. After every update that adds columns:
 
 ```bash
-python -m cli.admin schema upgrade   # legt vorher automatisch eine Sicherung an
+python -m cli.admin schema upgrade   # creates a backup automatically first
 ```
 
-Danach den Server neu starten.
+Then restart the server.
 
-| Revision | Inhalt |
+| Revision | Content |
 |---|---|
-| `0005` | Werkstoffgruppen mehrsprachig (Code, Namen, Beschreibungen, Normverweis) |
-| `0006` | Zusatzsymbole mehrsprachig (`bedeutung_en/fr/es`) |
-| `0007` | Titel von Normen und Dokumenten mehrsprachig |
+| `0005` | Multilingual material groups (code, names, descriptions, standard reference) |
+| `0006` | Multilingual code lists (`bedeutung_en/fr/es`) |
+| `0007` | Multilingual titles of standards and documents |
 
 ---
 
-## 🛠️ Entwicklung
+<a id="development"></a>
+
+## 🛠️ Development
 
 ```bash
 python -m pytest app/tests -q
 ```
 
 > [!NOTE]
-> Einige Tests brauchen Tkinter, das vollständige Projektverzeichnis (`build/`, `cli/`) oder Lizenzdateien. In einer abgespeckten Umgebung (z. B. Container) schlagen sie deshalb fehl, ohne dass der Code fehlerhaft ist.
+> Some tests need Tkinter, the complete project directory (`build/`, `cli/`) or licence files. In a reduced environment (e.g. a container) they therefore fail even though the code is correct.
 
-**Arbeitsregeln**
+**Working rules**
 
-- ✅ Eine Aufgabe gilt erst als erledigt, wenn der zugehörige Test grün ist.
-- 🔀 Rechenänderungen und Umbenennungen gehören in getrennte Änderungen.
-- 🌐 Neue i18n-Schlüssel immer in allen vier Sprachen anlegen.
-- 🧬 Neue Spalten brauchen eine Migration (idempotent) und einen Migrationstest.
-
-<details>
-<summary><b>🏷️ Modul-Umbenennungen</b></summary>
-
-| Alt | Neu |
-|---|---|
-| `ffd_export.py` / `ffd_import.py` | `fat_export.py` / `fat_import.py` |
-| `fkm_formeln.py` | `fat_formeln.py` |
-| `ansys_export.py` / `ansys_formeln.py` | `cae_export.py` / `cae_formeln.py` |
-| `werkstoff_generator.py` | `werkstoff_kennwert_assistent.py` |
-
-Funktions-, Klassen- und API-Namen (z. B. `/werkstoffgenerator…`, Modulschlüssel `generator`) blieben aus Kompatibilitätsgründen unverändert. `tools/pruefe_markenreste.py` prüft vor einem Release, ob veraltete Bezeichnungen in Texten oder Dateinamen vorkommen.
-
-</details>
+- ✅ A task is done only when its test passes.
+- 🔀 Calculation changes and renamings go into separate changes.
+- 🌐 Always add new i18n keys in all four languages.
+- 🧬 New columns need an idempotent migration and a migration test.
 
 ---
 
-## 🩺 Fehlersuche
+<a id="troubleshooting"></a>
 
-| Symptom | Ursache und Abhilfe |
+## 🩺 Troubleshooting
+
+| Symptom | Cause and remedy |
 |---|---|
-| HTTP 404 auf neue Funktionen | Alter Code oder altes Schema auf dem Server → `schema upgrade`, Server neu starten |
-| `ReadTimeout` beim ersten Start | Server noch nicht bereit → auf `Application startup complete` warten oder `--workers 1`. Die GUI wiederholt lesende Anfragen automatisch bis zu zweimal |
-| SQL-Fehler wegen fehlender Spalte | Migration nicht ausgeführt |
-| Text erscheint auf Deutsch statt in der Wunschsprache | Übersetzung leer (Rückfall) oder i18n-Schlüssel fehlt in einer Sprache |
+| HTTP 404 on new features | Old code or old schema on the server → `schema upgrade`, restart the server |
+| `ReadTimeout` on first start | Server not ready yet → wait for `Application startup complete` or use `--workers 1`. The client retries read requests automatically up to twice |
+| SQL error about a missing column | Migration has not been run |
+| Text appears in German instead of the chosen language | Translation empty (fallback) or i18n key missing in one language |
 
 ---
 
-## 📄 Lizenz & Branding
+<a id="license"></a>
 
-**Proprietäre Software, alle Rechte vorbehalten.** Nutzung, Änderung und Weitergabe nur mit schriftlichem Lizenzvertrag. Details stehen in [COPYRIGHT.txt](COPYRIGHT.txt), Komponenten Dritter in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+## 📄 License & branding
+
+Licence checking and customer branding (colours, logo, texts) are handled by `backend/lizenz*.py` and `backend/branding.py`. Without a licence or configuration, the default branding applies.
+
+**Proprietary software, all rights reserved.** Use, modification and distribution only under a written licence agreement. See [COPYRIGHT.txt](COPYRIGHT.txt); third-party components are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ---
 
@@ -180,4 +184,3 @@ Funktions-, Klassen- und API-Namen (z. B. `/werkstoffgenerator…`, Modulschlüs
 Copyright © 2026 Noel Joan · [GitHub](https://github.com/noeljoan)
 
 </div>
-
