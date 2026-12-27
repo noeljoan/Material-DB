@@ -44,7 +44,7 @@ Werkstoffkennwerte liegen oft verstreut in Datenblättern, Excel-Listen und Simu
 
 ## 📬 Verfügbarkeit
 
-Dieses Repository stellt das Produkt vor und **enthält keinen Programmcode**. Anfragen zur Lizenzierung bitte über [GitHub](https://github.com/noeljoan) an den Autor.
+Dieses Repository stellt das Produkt vor und **enthält keinen Programmcode**. **Gerne stelle ich Material DB in einer Präsentation oder Live-Demo vor.** Für Terminanfragen und Fragen zur Lizenzierung bitte über [GitHub](https://github.com/noeljoan) Kontakt aufnehmen.
 
 ## 📄 Lizenz
 

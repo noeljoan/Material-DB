@@ -44,7 +44,7 @@ Material property data is often scattered across data sheets, spreadsheets and s
 
 ## 📬 Availability
 
-This repository presents the product and **contains no source code**. For enquiries about licensing, please contact the author via [GitHub](https://github.com/noeljoan).
+This repository presents the product and **contains no source code**. **Product presentations and live demos are available on request.** To arrange one, or for licensing enquiries, please contact the author via [GitHub](https://github.com/noeljoan).
 
 ## 📄 License
 

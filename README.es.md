@@ -44,7 +44,7 @@ Las propiedades de los materiales suelen estar dispersas en fichas técnicas, ho
 
 ## 📬 Disponibilidad
 
-Este repositorio presenta el producto y **no contiene código fuente**. Para consultas sobre licencias, contacta con el autor a través de [GitHub](https://github.com/noeljoan).
+Este repositorio presenta el producto y **no contiene código fuente**. **Ofrecemos presentaciones y demostraciones en vivo bajo petición.** Para concertar una o consultar sobre licencias, contacta con el autor a través de [GitHub](https://github.com/noeljoan).
 
 ## 📄 Licencia
 
