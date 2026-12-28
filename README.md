@@ -9,6 +9,8 @@
 ![Languages](https://img.shields.io/badge/Languages-DE%20%7C%20EN%20%7C%20FR%20%7C%20ES-orange)
 ![License](https://img.shields.io/badge/License-proprietary-lightgrey)
 
+### 🌐 [Website: material-data-management.netlify.app](https://material-data-management.netlify.app)
+
 </div>
 
 ---
@@ -45,6 +47,8 @@ Material property data is often scattered across data sheets, spreadsheets and s
 ## 📬 Availability
 
 This repository presents the product and **contains no source code**. **Product presentations and live demos are available on request.** To arrange one, or for licensing enquiries, please contact the author via [GitHub](https://github.com/noeljoan).
+
+➡️ **[Request a demo on the website](https://material-data-management.netlify.app/#contact)**
 
 ## 📄 License
 

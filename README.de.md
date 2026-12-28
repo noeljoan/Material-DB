@@ -9,6 +9,8 @@
 ![Sprachen](https://img.shields.io/badge/Sprachen-DE%20%7C%20EN%20%7C%20FR%20%7C%20ES-orange)
 ![Lizenz](https://img.shields.io/badge/Lizenz-proprietär-lightgrey)
 
+### 🌐 [Webseite: material-data-management.netlify.app](https://material-data-management.netlify.app)
+
 </div>
 
 ---
@@ -45,6 +47,8 @@ Werkstoffkennwerte liegen oft verstreut in Datenblättern, Excel-Listen und Simu
 ## 📬 Verfügbarkeit
 
 Dieses Repository stellt das Produkt vor und **enthält keinen Programmcode**. **Gerne stelle ich Material DB in einer Präsentation oder Live-Demo vor.** Für Terminanfragen und Fragen zur Lizenzierung bitte über [GitHub](https://github.com/noeljoan) Kontakt aufnehmen.
+
+➡️ **[Demo auf der Webseite anfragen](https://material-data-management.netlify.app/#contact)**
 
 ## 📄 Lizenz
 

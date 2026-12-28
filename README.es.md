@@ -9,6 +9,8 @@
 ![Idiomas](https://img.shields.io/badge/Idiomas-DE%20%7C%20EN%20%7C%20FR%20%7C%20ES-orange)
 ![Licencia](https://img.shields.io/badge/Licencia-propietaria-lightgrey)
 
+### 🌐 [Sitio web: material-data-management.netlify.app](https://material-data-management.netlify.app)
+
 </div>
 
 ---
@@ -45,6 +47,8 @@ Las propiedades de los materiales suelen estar dispersas en fichas técnicas, ho
 ## 📬 Disponibilidad
 
 Este repositorio presenta el producto y **no contiene código fuente**. **Ofrecemos presentaciones y demostraciones en vivo bajo petición.** Para concertar una o consultar sobre licencias, contacta con el autor a través de [GitHub](https://github.com/noeljoan).
+
+➡️ **[Solicitar una demostración en el sitio web](https://material-data-management.netlify.app/#contact)**
 
 ## 📄 Licencia
 
