@@ -44,6 +44,10 @@ Material property data is often scattered across data sheets, spreadsheets and s
 > [!IMPORTANT]
 > **Note:** Estimated values do not replace measurements, standards or manufacturer data. Have them checked by an expert before using them in calculations.
 
+## 👤 Background
+
+Material DB is developed by **Noel Joan** and builds on more than 35 years of industrial experience, including over 15 years in engineering, materials data and SAP-related development. The application was designed and built in about 7 months with AI-assisted programming.
+
 ## 📬 Availability
 
 This repository presents the product and **contains no source code**. **Product presentations and live demos are available on request.** To arrange one, or for licensing enquiries, please contact the author via [GitHub](https://github.com/noeljoan).

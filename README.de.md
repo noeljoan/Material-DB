@@ -44,6 +44,10 @@ Werkstoffkennwerte liegen oft verstreut in Datenblättern, Excel-Listen und Simu
 > [!IMPORTANT]
 > **Hinweis:** Geschätzte Kennwerte ersetzen keine Messwerte, Normen oder Herstellerangaben. Lass sie vor der Verwendung in Berechnungen fachlich prüfen.
 
+## 👤 Hintergrund
+
+Material DB wird von **Noel Joan** entwickelt und baut auf mehr als 35 Jahren Industrieerfahrung auf, davon über 15 Jahre in Engineering, Werkstoffdaten und SAP-naher Entwicklung. Die Anwendung wurde in rund 7 Monaten mit KI-gestützter Programmierung konzipiert und umgesetzt.
+
 ## 📬 Verfügbarkeit
 
 Dieses Repository stellt das Produkt vor und **enthält keinen Programmcode**. **Gerne stelle ich Material DB in einer Präsentation oder Live-Demo vor.** Für Terminanfragen und Fragen zur Lizenzierung bitte über [GitHub](https://github.com/noeljoan) Kontakt aufnehmen.

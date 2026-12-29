@@ -44,6 +44,10 @@ Les propriétés des matériaux sont souvent dispersées entre fiches techniques
 > [!IMPORTANT]
 > **Remarque:** Les valeurs estimées ne remplacent ni les mesures, ni les normes, ni les données des fabricants. Faites-les vérifier par un spécialiste avant de les utiliser dans des calculs.
 
+## 👤 Contexte
+
+Material DB est développé par **Noel Joan** et s'appuie sur plus de 35 ans d'expérience industrielle, dont plus de 15 ans dans l'ingénierie, les données matériaux et le développement lié à SAP. L'application a été conçue et réalisée en environ 7 mois avec une programmation assistée par IA.
+
 ## 📬 Disponibilité
 
 Ce dépôt présente le produit et **ne contient aucun code source**. **Présentations et démonstrations en direct sont proposées sur demande.** Pour en convenir ou pour toute question de licence, veuillez contacter l'auteur via [GitHub](https://github.com/noeljoan).
