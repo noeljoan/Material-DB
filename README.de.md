@@ -44,6 +44,28 @@ Werkstoffkennwerte liegen oft verstreut in Datenblättern, Excel-Listen und Simu
 > [!IMPORTANT]
 > **Hinweis:** Geschätzte Kennwerte ersetzen keine Messwerte, Normen oder Herstellerangaben. Lass sie vor der Verwendung in Berechnungen fachlich prüfen.
 
+## 🖼️ Einblicke
+
+*Alle Bilder zeigen frei erfundene Demo-Werte. Sie sind keine Normwerte und nicht für Berechnungen geeignet.*
+
+### Werkstoffliste und Kurven
+![Hauptfenster mit Werkstoffliste und Spannungs-Dehnungs-Kurve](docs/img/uebersicht.png)
+*Die Spannungs-Dehnungs-Kurve ist eine Näherung aus Eckwerten, keine Messkurve.*
+
+### Werkstoffvergleich
+![Balkendiagramm mit Zugfestigkeit und Streckgrenze von vier Werkstoffen](docs/img/vergleich.png)
+
+### Web-Oberfläche
+![Weboberfläche mit Suche und chemischer Zusammensetzung eines Werkstoffs](docs/img/web.png)
+
+### Prüfung und Freigabe
+![Freigabe-Historie mit Einreichen, Prüfung und Freigabe](docs/img/freigabe.png)
+
+### Werkstoffkennwert-Assistent
+<img src="docs/img/assistent.png" width="480" alt="Werkstoffkennwert-Assistent mit geschätzten Kennwerten und Hinweisen">
+
+---
+
 ## 👤 Hintergrund
 
 Material DB wird von **Noel Joan** entwickelt und baut auf mehr als 35 Jahren Industrieerfahrung auf, davon über 15 Jahre in Engineering, Werkstoffdaten und SAP-naher Entwicklung. Die Anwendung wurde in rund 7 Monaten mit KI-gestützter Programmierung konzipiert und umgesetzt.
