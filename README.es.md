@@ -44,6 +44,28 @@ Las propiedades de los materiales suelen estar dispersas en fichas técnicas, ho
 > [!IMPORTANT]
 > **Nota:** Los valores estimados no sustituyen a las mediciones, las normas ni los datos del fabricante. Haz que un especialista los revise antes de usarlos en cálculos.
 
+## 🖼️ Capturas de pantalla
+
+*Todas las imágenes muestran valores de demostración inventados. No son valores de norma ni sirven para cálculos. Las capturas muestran la interfaz en alemán.*
+
+### Lista de materiales y curvas
+![Ventana principal con lista de materiales y curva tensión-deformación](docs/img/uebersicht.png)
+*La curva tensión-deformación es una aproximación a partir de valores característicos, no una curva medida.*
+
+### Comparación de materiales
+![Gráfico de resistencia a la tracción y límite elástico de cuatro materiales](docs/img/vergleich.png)
+
+### Interfaz web
+![Interfaz web con búsqueda y composición química de un material](docs/img/web.png)
+
+### Revisión y aprobación
+![Historial de aprobación con envío, revisión y aprobación](docs/img/freigabe.png)
+
+### Asistente de propiedades de materiales
+<img src="docs/img/assistent.png" width="480" alt="Asistente de propiedades de materiales con valores estimados y observaciones">
+
+---
+
 ## 👤 Trayectoria
 
 Material DB es un desarrollo de **Noel Joan** y se basa en más de 35 años de experiencia industrial, de ellos más de 15 en ingeniería, datos de materiales y desarrollo relacionado con SAP. La aplicación se diseñó y desarrolló en unos 7 meses con programación asistida por IA.

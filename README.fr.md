@@ -44,6 +44,28 @@ Les propriétés des matériaux sont souvent dispersées entre fiches techniques
 > [!IMPORTANT]
 > **Remarque:** Les valeurs estimées ne remplacent ni les mesures, ni les normes, ni les données des fabricants. Faites-les vérifier par un spécialiste avant de les utiliser dans des calculs.
 
+## 🖼️ Aperçu
+
+*Toutes les images montrent des valeurs de démonstration inventées. Ce ne sont pas des valeurs normatives et elles ne conviennent pas aux calculs. Les captures montrent l’interface allemande.*
+
+### Liste des matériaux et courbes
+![Fenêtre principale avec liste des matériaux et courbe contrainte-déformation](docs/img/uebersicht.png)
+*La courbe contrainte-déformation est une approximation à partir de valeurs caractéristiques, et non une courbe mesurée.*
+
+### Comparaison de matériaux
+![Diagramme de la résistance à la traction et de la limite d’élasticité de quatre matériaux](docs/img/vergleich.png)
+
+### Interface web
+![Interface web avec recherche et composition chimique d’un matériau](docs/img/web.png)
+
+### Vérification et validation
+![Historique de validation avec soumission, vérification et approbation](docs/img/freigabe.png)
+
+### Assistant de propriétés matériaux
+<img src="docs/img/assistent.png" width="480" alt="Assistant de propriétés matériaux avec valeurs estimées et remarques">
+
+---
+
 ## 👤 Contexte
 
 Material DB est développé par **Noel Joan** et s'appuie sur plus de 35 ans d'expérience industrielle, dont plus de 15 ans dans l'ingénierie, les données matériaux et le développement lié à SAP. L'application a été conçue et réalisée en environ 7 mois avec une programmation assistée par IA.

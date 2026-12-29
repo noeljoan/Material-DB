@@ -2,83 +2,83 @@
 
 # 🧱 Material DB
 
-**Die viersprachige Werkstoffdatenbank für Konstruktion, Berechnung und Werkstoffwesen**
+**The four-language materials database for design, analysis and materials engineering**
 
-[English](README.md) · **Deutsch** · [Français](README.fr.md) · [Español](README.es.md)
+**English** · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md)
 
-![Sprachen](https://img.shields.io/badge/Sprachen-DE%20%7C%20EN%20%7C%20FR%20%7C%20ES-orange)
-![Lizenz](https://img.shields.io/badge/Lizenz-proprietär-lightgrey)
+![Languages](https://img.shields.io/badge/Languages-DE%20%7C%20EN%20%7C%20FR%20%7C%20ES-orange)
+![License](https://img.shields.io/badge/License-proprietary-lightgrey)
 
-### 🌐 [Webseite: material-data-management.netlify.app](https://material-data-management.netlify.app)
+### 🌐 [Website: material-data-management.netlify.app](https://material-data-management.netlify.app)
 
 </div>
 
 ---
 
-## 💡 Über Material DB
+## 💡 About
 
-Werkstoffkennwerte liegen oft verstreut in Datenblättern, Excel-Listen und Simulationsdateien. Material DB führt sie an **einer Stelle** zusammen, mit Herkunft, Revision und Freigabestatus.
+Material property data is often scattered across data sheets, spreadsheets and simulation files. Material DB brings it together in **one place**, with source, revision and approval status.
 
-## ✨ Funktionen
+## ✨ Features
 
-| Bereich | Was es kann |
+| Area | What it does |
 |---|---|
-| 🔩 **Werkstoffe** | Nummer, Kurzname, Gruppe, Chemie, mechanische und physikalische Kennwerte, Datenqualität, Status |
-| 📈 **Kurven** | Wöhler, Spannungs-Dehnung, Zeitstand, ZTU, Jominy, Temperaturverläufe u. a. |
-| 🗂️ **Werkstoffgruppen** | Standardkatalog in 4 Sprachen, Import/Export, KI-gestützter Gruppenvorschlag |
-| 📚 **Normen & Dokumente** | Register mit PDF-Anhang, Status, Nachfolger, **Titel in DE/EN/FR/ES** |
-| 🏷️ **Zusatzsymbole** | Behandlungszustand, Beschichtung, Halbzeug, Lieferant: 4 Sprachen, Import/Export, Excel-Vorlage |
-| 🧪 **Elementwirkungs-Regeln** | Einfluss von Legierungselementen, in 4 Sprachen anzeigbar, Übersetzungen ergänzbar |
-| 🧮 **Werkstoffkennwert-Assistent** | Kennwertschätzung über Näherungsformeln für FAT und CAE |
-| 🔁 **Austausch** | FAT-Werkstoffdatei (`.fat`, lesend auch `.ffd`), CAE-Export, Excel/ODS/CSV, PDF-Datenblatt |
-| ✅ **Qualitätsprüfung** | Fehler, Warnungen und Hinweise zum Datenbestand |
-| 👥 **Mehrbenutzer** | Anmeldung, Rollen, Sperren, Audit-Protokoll |
+| 🔩 **Materials** | Number, short name, group, chemistry, mechanical and physical properties, data quality, status |
+| 📈 **Curves** | S-N (Wöhler), stress-strain, creep rupture, TTT/CCT, Jominy, temperature-dependent curves and more |
+| 🗂️ **Material groups** | Standard catalogue in 4 languages, import/export, AI-assisted group suggestion |
+| 📚 **Standards & documents** | Register with PDF attachment, status, successor, **titles in DE/EN/FR/ES** |
+| 🏷️ **Code lists** | Treatment condition, coating, semi-finished product, supplier: 4 languages, import/export, Excel template |
+| 🧪 **Element effect rules** | Influence of alloying elements, shown in 4 languages, translations can be added |
+| 🧮 **Property assistant** | Property estimates from approximation formulas for FAT and CAE |
+| 🔁 **Data exchange** | FAT material file (`.fat`, `.ffd` read-only), CAE export, Excel/ODS/CSV, PDF data sheet |
+| ✅ **Quality check** | Errors, warnings and notes on the data set |
+| 👥 **Multi-user** | Login, roles, record locks, audit log |
 
-## 🎯 Auf einen Blick
+## 🎯 Highlights
 
-- Desktop-Programm und Weboberfläche
-- Lokale Nutzung (SQLite) oder Serverbetrieb (PostgreSQL)
-- Vollständige Oberfläche in Deutsch, Englisch, Französisch und Spanisch
-- Freigabe-Workflow mit Revisionen und Audit-Protokoll
+- Desktop application and web interface
+- Local use (SQLite) or server operation (PostgreSQL)
+- Complete user interface in German, English, French and Spanish
+- Approval workflow with revisions and audit log
 
 > [!IMPORTANT]
-> **Hinweis:** Geschätzte Kennwerte ersetzen keine Messwerte, Normen oder Herstellerangaben. Lass sie vor der Verwendung in Berechnungen fachlich prüfen.
+> **Note:** Estimated values do not replace measurements, standards or manufacturer data. Have them checked by an expert before using them in calculations.
 
-## 🖼️ Einblicke
+## 🖼️ Screenshots
 
-*Alle Bilder zeigen frei erfundene Demo-Werte. Sie sind keine Normwerte und nicht für Berechnungen geeignet.*
+*All images show invented demo values. They are not standard values and not suitable for calculations. The screenshots show the German interface.*
 
-### Werkstoffliste und Kurven
-![Hauptfenster mit Werkstoffliste und Spannungs-Dehnungs-Kurve](docs/img/uebersicht.png)
-*Die Spannungs-Dehnungs-Kurve ist eine Näherung aus Eckwerten, keine Messkurve.*
+### Material list and curves
+![Main window with material list and stress-strain curve](docs/img/uebersicht.png)
+*The stress-strain curve is an approximation from key values, not a measured curve.*
 
-### Werkstoffvergleich
-![Balkendiagramm mit Zugfestigkeit und Streckgrenze von vier Werkstoffen](docs/img/vergleich.png)
+### Material comparison
+![Bar chart of tensile and yield strength of four materials](docs/img/vergleich.png)
 
-### Web-Oberfläche
-![Weboberfläche mit Suche und chemischer Zusammensetzung eines Werkstoffs](docs/img/web.png)
+### Web interface
+![Web interface with search and chemical composition of a material](docs/img/web.png)
 
-### Prüfung und Freigabe
-![Freigabe-Historie mit Einreichen, Prüfung und Freigabe](docs/img/freigabe.png)
+### Review and release
+![Release history with submission, review and approval](docs/img/freigabe.png)
 
-### Werkstoffkennwert-Assistent
-<img src="docs/img/assistent.png" width="480" alt="Werkstoffkennwert-Assistent mit geschätzten Kennwerten und Hinweisen">
+### Material property assistant
+<img src="docs/img/assistent.png" width="480" alt="Material property assistant with estimated values and notes">
 
 ---
 
-## 👤 Hintergrund
+## 👤 Background
 
-Material DB wird von **Noel Joan** entwickelt und baut auf mehr als 35 Jahren Industrieerfahrung auf, davon über 15 Jahre in Engineering, Werkstoffdaten und SAP-naher Entwicklung. Die Anwendung wurde in rund 7 Monaten mit KI-gestützter Programmierung konzipiert und umgesetzt.
+Material DB is developed by **Noel Joan** and builds on more than 35 years of industrial experience, including over 15 years in engineering, materials data and SAP-related development. The application was designed and built in about 7 months with AI-assisted programming.
 
-## 📬 Verfügbarkeit
+## 📬 Availability
 
-Dieses Repository stellt das Produkt vor und **enthält keinen Programmcode**. **Gerne stelle ich Material DB in einer Präsentation oder Live-Demo vor.** Für Terminanfragen und Fragen zur Lizenzierung bitte über [GitHub](https://github.com/noeljoan) Kontakt aufnehmen.
+This repository presents the product and **contains no source code**. **Product presentations and live demos are available on request.** To arrange one, or for licensing enquiries, please contact the author via [GitHub](https://github.com/noeljoan).
 
-➡️ **[Demo auf der Webseite anfragen](https://material-data-management.netlify.app/#contact)**
+➡️ **[Request a demo on the website](https://material-data-management.netlify.app/#contact)**
 
-## 📄 Lizenz
+## 📄 License
 
-**Proprietäre Software, alle Rechte vorbehalten.** Nutzung, Änderung und Weitergabe nur mit schriftlichem Lizenzvertrag. Details stehen in [COPYRIGHT.txt](COPYRIGHT.txt), Komponenten Dritter in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+**Proprietary software, all rights reserved.** Use, modification and distribution only under a written licence agreement. See [COPYRIGHT.txt](COPYRIGHT.txt); third-party components are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ---
 
