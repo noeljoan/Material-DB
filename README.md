@@ -68,7 +68,7 @@ Material property data is often scattered across data sheets, spreadsheets and s
 
 ## 👤 Background
 
-Material DB is developed by **Noel Joan** and builds on more than 35 years of industrial experience, including over 15 years in engineering, materials data and SAP-related development. The application was designed and built in about 7 months with AI-assisted programming.
+Material DB is developed by **Noel Joan** and builds on more than 35 years of industrial experience, including over 15 years in engineering, materials data and SAP-related development. The application was designed and built in about 7 months.
 
 ## 📬 Availability
 

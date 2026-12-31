@@ -68,7 +68,7 @@ Werkstoffkennwerte liegen oft verstreut in Datenblättern, Excel-Listen und Simu
 
 ## 👤 Hintergrund
 
-Material DB wird von **Noel Joan** entwickelt und baut auf mehr als 35 Jahren Industrieerfahrung auf, davon über 15 Jahre in Engineering, Werkstoffdaten und SAP-naher Entwicklung. Die Anwendung wurde in rund 7 Monaten mit KI-gestützter Programmierung konzipiert und umgesetzt.
+Material DB wird von **Noel Joan** entwickelt und baut auf mehr als 35 Jahren Industrieerfahrung auf, davon über 15 Jahre in Engineering, Werkstoffdaten und SAP-naher Entwicklung. Die Anwendung wurde in rund 7 Monaten konzipiert und umgesetzt.
 
 ## 📬 Verfügbarkeit
 

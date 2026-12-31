@@ -68,7 +68,7 @@ Las propiedades de los materiales suelen estar dispersas en fichas técnicas, ho
 
 ## 👤 Trayectoria
 
-Material DB es un desarrollo de **Noel Joan** y se basa en más de 35 años de experiencia industrial, de ellos más de 15 en ingeniería, datos de materiales y desarrollo relacionado con SAP. La aplicación se diseñó y desarrolló en unos 7 meses con programación asistida por IA.
+Material DB es un desarrollo de **Noel Joan** y se basa en más de 35 años de experiencia industrial, de ellos más de 15 en ingeniería, datos de materiales y desarrollo relacionado con SAP. La aplicación se diseñó y desarrolló en unos 7 meses.
 
 ## 📬 Disponibilidad
 
