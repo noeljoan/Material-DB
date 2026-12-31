@@ -74,6 +74,8 @@ Material DB is developed by **Noel Joan** and builds on more than 35 years of in
 
 This repository presents the product and **contains no source code**. **Product presentations and live demos are available on request.** To arrange one, or for licensing enquiries, please contact the author via [GitHub](https://github.com/noeljoan).
 
+✉️ Email: [materialdb@outlook.com](mailto:materialdb@outlook.com)
+
 ➡️ **[Request a demo on the website](https://material-data-management.netlify.app/#contact)**
 
 ## 📄 License
