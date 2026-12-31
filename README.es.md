@@ -30,7 +30,7 @@ Las propiedades de los materiales suelen estar dispersas en fichas técnicas, ho
 | 🏷️ **Listas de códigos** | Estado de tratamiento, recubrimiento, semiproducto, proveedor: 4 idiomas, importación/exportación, plantilla Excel |
 | 🧪 **Reglas de efecto de elementos** | Influencia de los elementos de aleación, visibles en 4 idiomas, traducciones ampliables |
 | 🧮 **Asistente de propiedades** | Estimación de propiedades mediante fórmulas aproximadas para FAT y CAE |
-| 🔁 **Intercambio de datos** | Archivo de material FAT (`.fat`, `.ffd` solo lectura), exportación CAE, Excel/ODS/CSV, ficha técnica PDF |
+| 🔁 **Intercambio de datos** | Archivo de material FAT (`.fat`, `.ffd` solo lectura), exportación CAE (ANSYS, Creo, SolidWorks, Abaqus, Nastran, LS-DYNA), paquete de intercambio SAP (CSV, opcional), Excel/ODS/CSV, ficha técnica PDF |
 | ✅ **Control de calidad** | Errores, advertencias y avisos sobre los datos |
 | 👥 **Multiusuario** | Inicio de sesión, roles, bloqueos, registro de auditoría |
 
@@ -38,8 +38,9 @@ Las propiedades de los materiales suelen estar dispersas en fichas técnicas, ho
 
 - Aplicación de escritorio e interfaz web
 - Uso local (SQLite) o en servidor (PostgreSQL)
-- Interfaz completa en alemán, inglés, francés y español
+- Interfaz completa en alemán, inglés, francés y español (inglés, francés y español a partir del paquete Professional)
 - Flujo de aprobación con revisiones y registro de auditoría
+- Cuatro paquetes (Standard, Professional, Engineering, Enterprise) y módulos opcionales: no todas las funciones están en todos los paquetes, ver [paquetes](https://material-data-management.netlify.app/#packages)
 
 > [!IMPORTANT]
 > **Nota:** Los valores estimados no sustituyen a las mediciones, las normas ni los datos del fabricante. Haz que un especialista los revise antes de usarlos en cálculos.
@@ -72,7 +73,7 @@ Material DB es un desarrollo de **Noel Joan** y se basa en más de 35 años de e
 
 ## 📬 Disponibilidad
 
-Este repositorio presenta el producto y **no contiene código fuente**. **Ofrecemos presentaciones y demostraciones en vivo bajo petición.** Para concertar una o consultar sobre licencias, contacta con el autor a través de [GitHub](https://github.com/noeljoan).
+Este repositorio presenta el producto y **no contiene código fuente**. **Ofrecemos presentaciones y demostraciones en vivo bajo petición.** Para concertar una o consultar sobre licencias, contacta por correo electrónico o a través de la web.
 
 ✉️ Correo: [materialdb@outlook.com](mailto:materialdb@outlook.com)
 

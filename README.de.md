@@ -30,7 +30,7 @@ Werkstoffkennwerte liegen oft verstreut in Datenblättern, Excel-Listen und Simu
 | 🏷️ **Zusatzsymbole** | Behandlungszustand, Beschichtung, Halbzeug, Lieferant: 4 Sprachen, Import/Export, Excel-Vorlage |
 | 🧪 **Elementwirkungs-Regeln** | Einfluss von Legierungselementen, in 4 Sprachen anzeigbar, Übersetzungen ergänzbar |
 | 🧮 **Werkstoffkennwert-Assistent** | Kennwertschätzung über Näherungsformeln für FAT und CAE |
-| 🔁 **Austausch** | FAT-Werkstoffdatei (`.fat`, lesend auch `.ffd`), CAE-Export, Excel/ODS/CSV, PDF-Datenblatt |
+| 🔁 **Austausch** | FAT-Werkstoffdatei (`.fat`, lesend auch `.ffd`), CAE-Export (ANSYS, Creo, SolidWorks, Abaqus, Nastran, LS-DYNA), SAP-Austauschpaket (CSV, Zusatzmodul), Excel/ODS/CSV, PDF-Datenblatt |
 | ✅ **Qualitätsprüfung** | Fehler, Warnungen und Hinweise zum Datenbestand |
 | 👥 **Mehrbenutzer** | Anmeldung, Rollen, Sperren, Audit-Protokoll |
 
@@ -38,8 +38,9 @@ Werkstoffkennwerte liegen oft verstreut in Datenblättern, Excel-Listen und Simu
 
 - Desktop-Programm und Weboberfläche
 - Lokale Nutzung (SQLite) oder Serverbetrieb (PostgreSQL)
-- Vollständige Oberfläche in Deutsch, Englisch, Französisch und Spanisch
+- Vollständige Oberfläche in Deutsch, Englisch, Französisch und Spanisch (Englisch, Französisch und Spanisch ab Paket Professional)
 - Freigabe-Workflow mit Revisionen und Audit-Protokoll
+- Vier Pakete (Standard, Professional, Engineering, Enterprise) und Zusatzmodule: nicht jede Funktion ist in jedem Paket enthalten, siehe [Pakete](https://material-data-management.netlify.app/#packages)
 
 > [!IMPORTANT]
 > **Hinweis:** Geschätzte Kennwerte ersetzen keine Messwerte, Normen oder Herstellerangaben. Lass sie vor der Verwendung in Berechnungen fachlich prüfen.
@@ -72,7 +73,7 @@ Material DB wird von **Noel Joan** entwickelt und baut auf mehr als 35 Jahren In
 
 ## 📬 Verfügbarkeit
 
-Dieses Repository stellt das Produkt vor und **enthält keinen Programmcode**. **Gerne stelle ich Material DB in einer Präsentation oder Live-Demo vor.** Für Terminanfragen und Fragen zur Lizenzierung bitte über [GitHub](https://github.com/noeljoan) Kontakt aufnehmen.
+Dieses Repository stellt das Produkt vor und **enthält keinen Programmcode**. **Gerne stelle ich Material DB in einer Präsentation oder Live-Demo vor.** Für Terminanfragen und Fragen zur Lizenzierung bitte per E-Mail oder über die Webseite Kontakt aufnehmen.
 
 ✉️ E-Mail: [materialdb@outlook.com](mailto:materialdb@outlook.com)
 

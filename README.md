@@ -30,7 +30,7 @@ Material property data is often scattered across data sheets, spreadsheets and s
 | 🏷️ **Code lists** | Treatment condition, coating, semi-finished product, supplier: 4 languages, import/export, Excel template |
 | 🧪 **Element effect rules** | Influence of alloying elements, shown in 4 languages, translations can be added |
 | 🧮 **Property assistant** | Property estimates from approximation formulas for FAT and CAE |
-| 🔁 **Data exchange** | FAT material file (`.fat`, `.ffd` read-only), CAE export, Excel/ODS/CSV, PDF data sheet |
+| 🔁 **Data exchange** | FAT material file (`.fat`, `.ffd` read-only), CAE export (ANSYS, Creo, SolidWorks, Abaqus, Nastran, LS-DYNA), SAP exchange package (CSV, add-on), Excel/ODS/CSV, PDF data sheet |
 | ✅ **Quality check** | Errors, warnings and notes on the data set |
 | 👥 **Multi-user** | Login, roles, record locks, audit log |
 
@@ -38,8 +38,9 @@ Material property data is often scattered across data sheets, spreadsheets and s
 
 - Desktop application and web interface
 - Local use (SQLite) or server operation (PostgreSQL)
-- Complete user interface in German, English, French and Spanish
+- Complete user interface in German, English, French and Spanish (English, French and Spanish from the Professional package)
 - Approval workflow with revisions and audit log
+- Four packages (Standard, Professional, Engineering, Enterprise) plus add-ons: not every function is part of every package, see [packages](https://material-data-management.netlify.app/#packages)
 
 > [!IMPORTANT]
 > **Note:** Estimated values do not replace measurements, standards or manufacturer data. Have them checked by an expert before using them in calculations.
@@ -72,7 +73,7 @@ Material DB is developed by **Noel Joan** and builds on more than 35 years of in
 
 ## 📬 Availability
 
-This repository presents the product and **contains no source code**. **Product presentations and live demos are available on request.** To arrange one, or for licensing enquiries, please contact the author via [GitHub](https://github.com/noeljoan).
+This repository presents the product and **contains no source code**. **Product presentations and live demos are available on request.** To arrange one, or for licensing enquiries, please get in touch by email or via the website.
 
 ✉️ Email: [materialdb@outlook.com](mailto:materialdb@outlook.com)
 
